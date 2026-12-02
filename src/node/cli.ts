@@ -14,7 +14,12 @@ cli
   .option('--base, -b <base>', 'The base path to render')
   .action(async (args) => {
     const { config: configFile = undefined, ...ssgOptions } = args
-    if (args.script && !['sync', 'async', 'defer', 'async defer'].includes(args.script)) {
+    if (args.script && ![
+      'sync',
+      'async',
+      'defer',
+      'async defer',
+    ].includes(args.script)) {
       console.error(`\n${gray('[vite-ssg]')} ${bold(red('Invalid script option.'))}`)
       process.exit(1)
     }
@@ -29,7 +34,7 @@ cli
     timeout.unref() // don't wait for timeout
   })
 
-cli.on('command:*', () => {
+cli.addEventListener('command:*', () => {
   console.error(`\n${gray('[vite-ssg]')} ${bold(red('Invalid command.'))}`)
   cli.outputHelp()
   process.exit(1)
