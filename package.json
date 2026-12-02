@@ -99,7 +99,6 @@
   },
   "devDependencies": {
     "@antfu/eslint-config": "catalog:",
-    "@antfu/ni": "catalog:",
     "@types/html-minifier-terser": "catalog:",
     "@types/jsdom": "catalog:",
     "beasties": "catalog:",

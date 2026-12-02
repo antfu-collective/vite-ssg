@@ -50,7 +50,6 @@ allowBuilds:
 
 catalog:
   '@antfu/eslint-config': ^10.0.0
-  '@antfu/ni': ^30.6.0
   '@nuxt/devalue': ^2.0.2
   '@types/html-minifier-terser': ^7.0.2
   '@types/jsdom': ^30.0.0
