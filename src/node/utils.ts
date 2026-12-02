@@ -4,7 +4,9 @@ import { blue, gray, yellow } from 'ansis'
 
 export function buildLog(text: string, count?: number) {
   // eslint-disable-next-line no-console
-  console.log(`\n${gray('[vite-ssg]')} ${yellow(text)}${count ? blue(` (${count})`) : ''}`)
+  console.log(`\n${gray('[vite-ssg]')} ${yellow(text)}${count
+    ? blue(` (${count})`)
+    : ''}`)
 }
 
 export function getSize(str: string) {
@@ -38,7 +40,9 @@ export function routesToPaths(routes?: Readonly<RouteRecordRaw[]>) {
       // check for leading slash
       if (route.path != null) {
         path = (prefix && !route.path.startsWith('/'))
-          ? `${prefix}${route.path ? `/${route.path}` : ''}`
+          ? `${prefix}${route.path
+            ? `/${route.path}`
+            : ''}`
           : route.path
 
         paths.add(path)

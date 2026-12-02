@@ -32,7 +32,9 @@ export const createApp = ViteSSG(
   },
   {
     transformState(state) {
-      return import.meta.env.SSR ? devalue(state) : state
+      return import.meta.env.SSR
+        ? devalue(state)
+        : state
     },
   },
 )

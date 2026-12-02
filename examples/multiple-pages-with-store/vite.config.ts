@@ -25,7 +25,9 @@ const config: UserConfig = {
   ],
   ssgOptions: {
     script: 'async',
-    dirStyle: process.env.NESTED_PAGES === 'true' ? 'nested' : 'flat',
+    dirStyle: process.env.NESTED_PAGES === 'true'
+      ? 'nested'
+      : 'flat',
     formatting: 'prettify',
     htmlFileName: process.env.LOG_ROUTES === 'true'
       ? (filename) => {

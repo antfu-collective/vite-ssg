@@ -52,7 +52,9 @@ describe('single-page', () => {
     expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toBe('A single page example')
     expect(document.body.firstElementChild?.id).toBe('body-open')
     expect(document.querySelector('#body-close')?.parentElement).toBe(document.body)
-    expect([...document.body.querySelectorAll('script')].at(-1)?.id).toBe('body-close')
+    expect([
+      ...document.body.querySelectorAll('script'),
+    ].at(-1)?.id).toBe('body-close')
     expect(document.querySelector('#app')?.textContent).toContain('Hello')
   })
 })

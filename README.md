@@ -10,7 +10,7 @@ Static-site generation for Vue 3 on Vite.
 
 ## Install
 
-> **This library requires Node.js version >= 14**
+> **This library requires Node.js version >= 22**
 
 <pre>
 <b>npm i -D vite-ssg</b> <em>vue-router @unhead/vue</em>
@@ -286,7 +286,9 @@ export const createApp = ViteSSG(
   },
   {
     transformState(state) {
-      return import.meta.env.SSR ? devalue(state) : state
+      return import.meta.env.SSR
+        ? devalue(state)
+        : state
     },
   },
 )
