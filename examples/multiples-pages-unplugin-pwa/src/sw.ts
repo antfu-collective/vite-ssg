@@ -1,3 +1,4 @@
+/// <reference lib="webworker" />
 import { clientsClaim } from '@vite-pwa/workbox-swkit/core'
 import { cleanupOutdatedCaches, createHandlerBoundToURL, precacheAndRoute } from '@vite-pwa/workbox-swkit/precaching'
 import { NavigationRoute, registerRoute } from '@vite-pwa/workbox-swkit/routing'
