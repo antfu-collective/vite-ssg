@@ -1,0 +1,29 @@
+{
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "DEBUG='vite-ssg:*' vite",
+    "dev2": "vite",
+    "build": "DEBUG='vite-ssg:*' vite-ssg build",
+    "build2": "vite-ssg build",
+    "serve": "vite preview"
+  },
+  "dependencies": {
+    "@unhead/vue": "catalog:",
+    "vue": "catalog:"
+  },
+  "devDependencies": {
+    "@unplugin-pwa/core": "catalog:",
+    "@unplugin-pwa/vite": "catalog:",
+    "@vite-pwa/workbox-build": "catalog:",
+    "@vite-pwa/workbox-swkit": "catalog:",
+    "@vite-pwa/workbox-window": "catalog:",
+    "@vitejs/plugin-vue": "catalog:",
+    "typescript": "catalog:",
+    "unplugin-vue-markdown": "catalog:",
+    "vite": "catalog:",
+    "vite-plugin-pages": "catalog:",
+    "vite-ssg": "workspace:*",
+    "vue-router": "catalog:"
+  }
+}
