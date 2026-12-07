@@ -18,6 +18,7 @@ import PQueue from 'p-queue'
 import { mergeConfig, resolveConfig, build as viteBuild } from 'vite'
 import { serializeState } from '../utils/state'
 import { getBeasties } from './critical'
+import { findEntryInHtml } from './detect-entry'
 import { renderPreloadLinks } from './preload-links'
 import { buildLog, getSize, prepareHtmlFileName, routesToPaths } from './utils'
 
@@ -245,19 +246,8 @@ export async function build(ssgOptions: Partial<ViteSSGOptions> = {}, viteConfig
 }
 
 async function detectEntry(root: string) {
-  // pick the first script tag of type module as the entry
-  // eslint-disable-next-line regexp/no-super-linear-backtracking
-  const scriptSrcReg = /<script.*?src=["'](.+?)["'](?!<).*>\s*<\/script>/gi
   const html = await fs.readFile(resolve(root, 'index.html'), 'utf-8')
-  const scripts = [
-    ...html.matchAll(scriptSrcReg),
-  ]
-  const [, entry] = scripts.find((matchResult) => {
-    const [script] = matchResult
-    const [, scriptType] = script.match(/.*\stype=(?:'|")?([^>'"\s]+)/i) || []
-    return scriptType === 'module'
-  }) || []
-  return entry || 'src/main.ts'
+  return findEntryInHtml(html) || 'src/main.ts'
 }
 
 async function resolveAlias(config: ResolvedConfig, entry: string) {
