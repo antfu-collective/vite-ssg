@@ -1,5 +1,6 @@
 /* eslint-disable no-console */
 import type { createHead } from '@unhead/vue/server'
+import type { ViteSSGPWAAPI } from '@unplugin-pwa/vite/vite-ssg/api'
 import type { InlineConfig, ResolvedConfig } from 'vite'
 import type { VitePluginPWAAPI } from 'vite-plugin-pwa'
 import type { RouteRecordRaw } from 'vue-router'
@@ -223,11 +224,19 @@ export async function build(ssgOptions: Partial<ViteSSGOptions> = {}, viteConfig
 
   await fs.rm(ssgOutTempFolder, { recursive: true, force: true })
 
-  // when `vite-plugin-pwa` is presented, use it to regenerate SW after rendering
-  const pwaPlugin: VitePluginPWAAPI = config.plugins.find(i => i.name === 'vite-plugin-pwa')?.api
-  if (pwaPlugin && !pwaPlugin.disabled && pwaPlugin.generateSW) {
+  // when `unplugin-pwa` is presented, use it to regenerate SW after rendering
+  const unpluginPwaApi: ViteSSGPWAAPI = config.plugins.find(i => i.name === 'unplugin-pwa:vite-ssg')?.api
+  if (unpluginPwaApi) {
     buildLog('Regenerate PWA...')
-    await pwaPlugin.generateSW()
+    await unpluginPwaApi.generate()
+  }
+  else {
+    // when `vite-plugin-pwa` is presented, use it to regenerate SW after rendering
+    const pwaPlugin: VitePluginPWAAPI = config.plugins.find(i => i.name === 'vite-plugin-pwa')?.api
+    if (pwaPlugin && !pwaPlugin.disabled && pwaPlugin.generateSW) {
+      buildLog('Regenerate PWA...')
+      await pwaPlugin.generateSW()
+    }
   }
 
   console.log(`\n${gray('[vite-ssg]')} ${green('Build finished.')}`)

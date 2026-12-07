@@ -30,9 +30,15 @@ minimumReleaseAgeExclude:
   - '@rollup/rollup-win32-x64-msvc@4.69.2'
   - '@unhead/bundler@3.5.5'
   - '@unhead/vue@3.5.5'
+  - '@unplugin-pwa/core'
+  - '@unplugin-pwa/vite'
+  - '@vite-pwa/workbox-build'
+  - '@vite-pwa/workbox-swkit'
+  - '@vite-pwa/workbox-window'
   - '@vitejs/plugin-vue@6.1.0'
   - rollup@4.69.2
   - unhead@3.5.5
+  - '@unplugin-pwa/inspector@0.0.13'
 
 trustPolicy: no-downgrade
 trustPolicyExclude:
@@ -54,6 +60,11 @@ catalog:
   '@types/html-minifier-terser': ^7.0.2
   '@types/jsdom': ^30.0.0
   '@unhead/vue': ^3.5.5
+  '@unplugin-pwa/core': ^0.0.13
+  '@unplugin-pwa/vite': ^0.0.13
+  '@vite-pwa/workbox-build': ^8.0.15
+  '@vite-pwa/workbox-swkit': ^8.0.15
+  '@vite-pwa/workbox-window': ^8.0.15
   '@vitejs/plugin-vue': ^6.1.0
   ansis: ^4.5.0
   beasties: ^0.5.7

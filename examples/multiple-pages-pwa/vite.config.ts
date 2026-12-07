@@ -14,6 +14,7 @@ const config: UserConfig = {
     VitePWA({
       minify: false,
       mode: 'development',
+      registerType: 'autoUpdate',
     }),
   ],
   ssgOptions: {

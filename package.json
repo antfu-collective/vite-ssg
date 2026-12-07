@@ -101,6 +101,8 @@
     "@antfu/eslint-config": "catalog:",
     "@types/html-minifier-terser": "catalog:",
     "@types/jsdom": "catalog:",
+    "@unplugin-pwa/vite": "catalog:",
+    "@vite-pwa/workbox-build": "catalog:",
     "beasties": "catalog:",
     "bumpp": "catalog:",
     "eslint": "catalog:",

@@ -414,6 +414,19 @@ export async function includedRoutes(paths, routes) {
 }
 ```
 
+## PWA Support
+
+From `v29.0.1`, Vite SSG supports [unplugin-pwa](https://github.com/antfu/unplugin-pwa) when using it.
+
+Read the [new documentation](https://unplugin-pwa.netlify.app/unplugin-pwa/) and the [breaking changes](https://unplugin-pwa.netlify.app/unplugin-pwa/vite.html#breaking-changes) when migrating from `vite-plugin-pwa` to `@unplugin-pwa/vite`.
+
+Check also the [example](https://github.com/antfu/vite-ssg/tree/main/examples/multiples-pages-unplugin-pwa).
+
+Replace the import of `VitePWA` from `@unplugin-pwa/vite` with the following and use update the options specified at [breaking changes](https://unplugin-pwa.netlify.app/unplugin-pwa/vite.html#breaking-changes):
+```js
+import { VitePWA } from '@unplugin-pwa/vite/vite-ssg'
+```
+
 ## Comparison
 
 ### Use [Vitepress](https://github.com/vuejs/vitepress) when you want:
