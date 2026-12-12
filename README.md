@@ -424,7 +424,7 @@ Check also the [example](https://github.com/antfu/vite-ssg/tree/main/examples/mu
 
 Replace the import of `VitePWA` from `@unplugin-pwa/vite` with the following and use update the options specified at [breaking changes](https://unplugin-pwa.netlify.app/unplugin-pwa/vite.html#breaking-changes):
 ```js
-import { VitePWA } from '@unplugin-pwa/vite/vite-ssg'
+import { ViteSSGPWA } from '@unplugin-pwa/vite/vite-ssg'
 ```
 
 ## Comparison
